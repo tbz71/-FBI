@@ -376,7 +376,6 @@
                 currentUserName = name;
 
                 if (rank === "عاطل") {
-                    // إعدادات واجهة المواطن الشاكي
                     document.getElementById('navUserBadge').innerHTML = `<i class="fa-solid fa-user"></i> المواطن: ${name} (مُقدّم شكوى)`;
                     document.getElementById('officerPanel').style.display = 'none';
                     document.getElementById('citizenPanel').style.display = 'block';
@@ -390,7 +389,6 @@
                     }
                     renderComplaints();
                 } else {
-                    // إعدادات واجهة المحقق العسكري
                     document.getElementById('navUserBadge').innerHTML = `<i class="fa-solid fa-user-shield"></i> المصرح: ${name} [${job}]`;
                     document.getElementById('officerPanel').style.display = 'block';
                     document.getElementById('citizenPanel').style.display = 'none';
@@ -412,7 +410,6 @@
             }
         }
 
-        // عرض السجلات للعساكر
         function renderCitizens(data = citizens) {
             const list = document.getElementById('recordsList');
             list.innerHTML = '';
@@ -430,7 +427,6 @@
             });
         }
 
-        // عرض الشكاوى للمواطن (يعرض فقط الشكاوى الخاصة به لحفظ السرية)
         function renderComplaints() {
             const list = document.getElementById('recordsList');
             list.innerHTML = '';
@@ -450,13 +446,12 @@
                         <h3>شكوى ضد: ${c.target} [نوع: الشكوى على ${c.type}]</h3>
                         <p style="font-size:0.85rem; color:var(--text-muted)">التوقيت: ${c.time} | التفاصيل: ${c.details}</p>
                     </div>
-                    <span class="status-badge status-pending">قيد المراجعة الفيدرالية ⚖️</span>
+                    <span class="status-badge status-pending">قيد Mعابثة الفيدرالية ⚖️</span>
                 `;
                 list.appendChild(card);
             });
         }
 
-        // إرسال شكوى جديدة من مواطن
         function addComplaint(e) {
             e.preventDefault();
             const newComplaint = {
@@ -519,7 +514,7 @@
                 } else if(input.includes("ازرق")) {
                     document.documentElement.style.setProperty('--neon-blue', '#3b82f6');
                     document.documentElement.style.setProperty('--accent-blue', '#1e3a8a');
-                    output.innerHTML = "⚙️ <b>تعديل عبر ال-- AI:</b> تم التراجع للثيم الكحلي الافتراضي.";
+                    output.innerHTML = "⚙️ <b>تعديل عبر الـ AI:</b> تم التراجع للثيم الكحلي الافتراضي.";
                 }
                 speakNotification("تم تحديث ألوان الواجهة.");
             } else {
